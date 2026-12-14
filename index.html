@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>隔空投送 · AirDrop Web</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <span class="brand-name">隔空投送</span>
+    </div>
+    <div class="top-right">
+      <span class="me-tag"><span id="meAvatar">💻</span><span id="meName">…</span></span>
+      <span id="netStatus" class="pill" data-tone="wait"><i class="dot"></i><span id="netStatusText">连接中…</span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel devices-panel">
+      <div class="panel-head">
+        <h2>附近设备</h2>
+        <span id="peersCount" class="count">0</span>
+      </div>
+      <div id="peersList" class="peers"></div>
+      <div id="peersEmpty" class="empty">
+        <div class="radar"><i></i><i></i><i></i><span>📡</span></div>
+        <p>正在搜索附近设备…</p>
+        <p class="muted">在另一台设备打开同一网址即可</p>
+      </div>
+    </section>
+
+    <section class="panel send-panel">
+      <div class="panel-head">
+        <h2>发送到 <span id="targetName" class="target">未选择设备</span></h2>
+      </div>
+      <textarea id="textInput" rows="3" placeholder="输入文字…"></textarea>
+      <div class="pick-row">
+        <button class="pick" data-kind="image">🖼 照片</button>
+        <button class="pick" data-kind="video">🎬 视频</button>
+        <button class="pick" data-kind="file">📄 文件</button>
+      </div>
+      <div id="queue" class="queue"></div>
+      <button id="sendBtn" class="send-btn" disabled>发送</button>
+    </section>
+  </main>
+
+  <section class="panel transfers-panel">
+    <div class="panel-head">
+      <h2>传输</h2>
+    </div>
+    <div id="transfers" class="transfers"></div>
+    <div id="transfersEmpty" class="empty small"><p class="muted">暂无传输记录</p></div>
+  </section>
+
+  <!-- 接收请求弹窗 -->
+  <div id="requestModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="req-from">
+        <span class="req-avatar">📤</span>
+        <div>
+          <b id="reqFrom">对方</b>
+          <span>想发送以下内容给你</span>
+        </div>
+      </div>
+      <ul id="reqItems" class="req-items"></ul>
+      <div class="modal-actions">
+        <button id="rejectBtn" class="btn ghost">拒绝</button>
+        <button id="acceptBtn" class="btn primary">接收</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <input type="file" id="filePick" multiple hidden>
+  <div id="dropOverlay" class="drop-overlay hidden"><div>松开即可添加文件</div></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
